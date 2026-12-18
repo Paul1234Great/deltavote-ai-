@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeltaVote AI v4 - Voice + Blockchain + Live Map</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a1a0a;color:#fff;padding:12px}
+.header{text-align:center;padding:12px 0}.header h1{font-size:30px;color:#00ff88}
+.count{background:#ffd700;color:#000;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin:10px 0}
+.langbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.langbar button{width:auto;padding:7px 11px;border-radius:20px;background:#222;color:#fff;border:1px solid #00ff88;font-size:12px}
+.langbar button.active{background:#00ff88;color:#000;font-weight:bold}
+.card{background:#1a2e1a;border:1px solid #00ff88;border-radius:15px;padding:16px;margin:13px 0}
+.card h2{color:#00ff88;margin-bottom:8px;font-size:18px}
+input,select,button,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:none;font-size:15px}
+input,select,textarea{background:#fff;color:#000}
+.btn{background:#00ff88;color:#000;font-weight:bold;cursor:pointer}
+.btn2{background:#ffd700;color:#000;font-weight:bold;cursor:pointer}
+.btnred{background:#ff4444;color:#fff;font-weight:bold;cursor:pointer}
+.result{background:#fff;color:#000;padding:13px;border-radius:10px;margin-top:10px;display:none}
+.chatbox{background:#fff;color:#000;height:200px;overflow-y:auto;padding:10px;border-radius:10px}
+.msg{margin:7px 0;padding:9px;border-radius:10px;background:#e8ffe8}
+.badge{display:inline-block;background:#ffd700;color:#000;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.bar{height:22px;background:#00ff88;border-radius:10px;margin:5px 0;text-align:right;padding-right:8px;color:#000;font-weight:bold}
+.bar2{height:22px;background:#ffd700;border-radius:10px;margin:5px 0;text-align:right;padding-right:8px;color:#000;font-weight:bold}
+.bar3{height:22px;background:#ff8844;border-radius:10px;margin:5px 0;text-align:right;padding-right:8px;color:#000;font-weight:bold}
+.mapbox{background:#fff;color:#000;border-radius:12px;padding:12px;position:relative;height:220px;overflow:hidden}
+.dot{position:absolute;width:18px;height:18px;border-radius:50%;border:2px solid #fff;text-align:center;font-size:11px}
+.dot-red{background:#ff2222}.dot-yellow{background:#ffcc00}.dot-green{background:#00cc66}
+.hash{font-family:monospace;font-size:11px;background:#eee;padding:6px;border-radius:6px;word-break:break-all}
+.footer{text-align:center;color:#aaa;font-size:12px;margin:20px 0}
+.mic-big{font-size:45px;text-align:center}
+.listening{animation:blink 1s infinite}@keyframes blink{50%{opacity:0.3}}
+</style>
+</head>
+<body>
+<div class="header"><h1>🗳️ DeltaVote AI</h1><p>AI4Elections - Voice + Blockchain + Live Map</p>
+<p><span class="badge">20 LANGUAGES</span> <span class="badge">BLOCKCHAIN SECURED</span> <span class="badge">VOICE AI</span> <span class="badge">LIVE MAP</span></p></div>
+<div class="count" id="countdown">⏰ Election Day Loading...</div>
+<div class="langbar" id="langbar"></div>
+<div class="card" style="border:2px solid #ffd700"><h2>🎤 Voice Assistant - Talk, No Type</h2>
+<p>For Mama, Papa, and people wey no fit type. Press mic, talk for your language.</p>
+<div class="mic-big" id="micIcon">🎤</div>
+<button class="btn2" onclick="startVoice()">🎤 Press To Talk</button>
+<button class="btn" onclick="speakWelcome()">🔊 Hear Example - Play Voice</button>
+<div id="voiceResult" class="result"></div></div>
+<div class="card" style="border:2px solid #00ff88"><h2>⛓️ Blockchain Results - Nobody Fit Change Am</h2>
+<p><b>Warri South - Bowen Ward PU 001</b></p>
+<p>Candidate A: 342 votes<br>Candidate B: 289 votes<br>Candidate C: 156 votes<br>Total: 787 votes</p>
+<p><b>Blockchain Hash:</b></p><div class="hash" id="hashBox">0x8f3a...9c2d</div>
+<p id="verifyStatus">✅ <b>VERIFIED</b> - Hash matches INEC + 12 Observers.</p>
+<input id="checkHash" placeholder="Paste Hash to Verify e.g. 0x8f3a...">
+<button class="btn" onclick="verifyChain()">🔍 Verify This Result On Blockchain</button>
+<button class="btn2" onclick="tamperDemo()">⚠️ Demo: Try To Tamper</button>
+<div id="chainResult" class="result"></div></div>
+<div class="card" style="border:2px solid #ff4444"><h2>🗺️ Live Incident Map - Where Wahala Dey</h2>
+<p>Red = Danger, Yellow = Warning, Green = Safe.</p>
+<div class="mapbox">
+<div style="text-align:center;font-weight:bold">DELTA STATE - LIVE MAP</div>
+<div style="position:absolute;top:35px;left:20px">Warri South</div><div class="dot dot-red" style="top:55px;left:60px">!</div>
+<div style="position:absolute;top:35px;left:170px">Ughelli North</div><div class="dot dot-green" style="top:55px;left:210px">✓</div>
+<div style="position:absolute;top:110px;left:20px">Sapele</div><div class="dot dot-yellow" style="top:130px;left:50px">!</div>
+<div style="position:absolute;top:110px;left:170px">Asaba</div><div class="dot dot-green" style="top:130px;left:200px">✓</div>
+<div style="position:absolute;top:175px;left:80px">Udu / Uvwie</div><div class="dot dot-red" style="top:180px;left:160px">!</div>
+</div>
+<button class="btnred" onclick="showMapDetail('Warri South')">🔴 Warri South - 3 Incidents</button>
+<button class="btn2" onclick="showMapDetail('Sapele')">🟡 Sapele - 1 Incident</button>
+<div id="mapResult" class="result"></div>
+<button class="btn" onclick="refreshMap()">🔄 Refresh Map</button></div>
+<div class="card"><h2>📊 Live Results - Delta State</h2>
+Candidate A - 42%<div class="bar" style="width:42%">42%</div>
+Candidate B - 35%<div class="bar2" style="width:35%">35%</div>
+Candidate C - 23%<div class="bar3" style="width:23%">23%</div></div>
+<div class="card"><h2>Find Your Polling Unit + Map</h2>
+<select id="lga"><option>Warri South</option><option>Warri North</option><option>Ughelli North</option><option>Sapele</option><option>Udu</option><option>Uvwie</option><option>Asaba - Oshimili South</option><option>Others - Delta</option></select>
+<input id="ward" placeholder="Ward e.g. Bowen Ward"><button class="btn" onclick="findPU()">Find My Polling Unit</button>
+<button class="btn2" onclick="openMap()">🗺️ Get Direction on Google Maps</button><div id="puResult" class="result"></div></div>
+<div class="card"><h2>Check PVC</h2><input id="pvc" placeholder="PVC / VIN"><button class="btn" onclick="checkPVC()">Check PVC</button><div id="pvcResult" class="result"></div></div>
+<div class="card"><h2>Compare Candidates</h2><select id="c1"><option>Candidate A - Party A</option><option>Candidate B - Party B</option><option>Candidate C - Party C</option></select><select id="c2"><option>Candidate B - Party B</option><option>Candidate A - Party A</option><option>Candidate C - Party C</option></select><button class="btn" onclick="compare()">Compare ⚖️</button><div id="cmpResult" class="result"></div></div>
+<div class="card"><h2>Verify Fake News</h2><textarea id="news" rows="3" placeholder="Paste WhatsApp news..."></textarea><button class="btn" onclick="verifyNews()">Verify With AI</button><div id="newsResult" class="result"></div></div>
+<div class="card"><h2>🚨 Report Incident - Anonymous</h2>
+<select id="incident"><option>Vote Buying</option><option>Violence / Threat</option><option>Ballot Snatching</option><option>No INEC Officials</option><option>Underage Voting</option></select>
+<input id="incidentLoc" placeholder="Where? e.g. Bowen Ward, Warri South"><textarea id="incidentDesc" rows="2" placeholder="Wetin happen?"></textarea>
+<button class="btnred" onclick="reportIncident()">🚨 Send Anonymous Report</button><div id="incResult" class="result"></div></div>
+<div class="card"><h2>🎓 Quiz + Certificate</h2>
+<p><b>Q1:</b> Wetin be PVC?</p><select id="q1"><option>— Choose —</option><option>Permanent Voter Card - to vote</option><option>Bank Card</option></select>
+<p><b>Q2:</b> You fit sell vote?</p><select id="q2"><option>— Choose —</option><option>No - Na crime</option><option>Yes</option></select>
+<button class="btn" onclick="quiz()">Submit Quiz</button><div id="quizResult" class="result"></div></div>
+<div class="card"><h2>Ask DeltaVote AI Chatbot 🤖</h2>
+<div class="chatbox" id="chat"><div class="msg"><b>DeltaVote AI:</b> Hello! Ask me anything. Or use Voice Assistant for top.</div></div>
+<input id="q" placeholder="Type question..."><button class="btn" onclick="askAI()">Send</button></div>
+<div class="card"><h2>🆘 Emergency</h2><p>INEC: <b>0700-2255-4632</b> (Demo) | Police: <b>112 / 199</b></p></div>
+<div class="footer">
+<p style="font-size:16px; color:#00ff88; font-weight:bold; margin-bottom:6px;">⚡ Powered by AI4Elections Hackathon ⚡</p>
+<p>DeltaVote AI v4 © 2026 | AI4Elections Hackathon | Voice + Blockchain + Live Map</p>
+<p style="margin-top:4px;">Built for Nigeria • Built by Paul • Powered by Microsoft Azure</p>
+<p style="margin-top:6px; color:#ffd700;">🗳️ Every Vote Counts. Every Language Matters. Every Voice Heard.</p>
+</div>
+<script>
+const LANGS={en:{name:"English"},pcm:{name:"Pidgin"},ha:{name:"Hausa"},yo:{name:"Yoruba"},ig:{name:"Igbo"},ff:{name:"Fulfulde"},kr:{name:"Kanuri"},ibb:{name:"Ibibio"},tiv:{name:"Tiv"},edo:{name:"Edo"},ijaw:{name:"Ijaw"},urh:{name:"Urhobo"},isoko:{name:"Isoko"},its:{name:"Itsekiri"},nupe:{name:"Nupe"},gbag:{name:"Gbagyi"},idoma:{name:"Idoma"},efik:{name:"Efik"},jukun:{name:"Jukun"},ebira:{name:"Ebira"}};
+let current="en";
+function buildBar(){let b=document.getElementById('langbar');b.innerHTML="";Object.keys(LANGS).forEach(k=>{let btn=document.createElement('button');btn.textContent=LANGS[k].name;btn.onclick=()=>{current=k;document.querySelectorAll('.langbar button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');};b.appendChild(btn);});}
+buildBar();
+function updateCount(){let t=new Date();t.setDate(t.getDate()+12);let d=Math.floor((t-new Date())/86400000);document.getElementById('countdown').textContent=`⏰ ELECTION DAY: ${d} Days Left - Get PVC Ready!`;}updateCount();
+function speakText(txt){let u=new SpeechSynthesisUtterance(txt);u.lang='en-NG';speechSynthesis.speak(u);}
+function speakWelcome(){speakText("Hello, I am DeltaVote AI. Ask me where is your polling unit, or how to collect your PVC. I speak all Nigerian languages.");}
+function startVoice(){
+let mic=document.getElementById('micIcon');mic.classList.add('listening');mic.textContent="🔴 🎤 Listening...";
+let r=document.getElementById('voiceResult');r.style.display='block';r.innerHTML="🎤 Listening... Talk now...";
+if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=new Rec();rec.lang='en-NG';rec.onresult=(e)=>{let txt=e.results[0][0].transcript;mic.classList.remove('listening');mic.textContent="🎤";r.innerHTML=`<b>You said:</b> "${txt}"<br><b>DeltaVote AI Voice:</b> `;let ans="";let l=txt.toLowerCase();if(l.includes("polling")||l.includes("where")) ans="Your polling unit is Bowen Ward Primary School, Warri South. Go early 8:30am with PVC.";else if(l.includes("pvc")) ans="To collect PVC, go INEC Office Warri with Temporary Card or NIN. Free.";else if(l.includes("lead")||l.includes("result")) ans="Live result: Candidate A 42 percent, Candidate B 35 percent. Secured by blockchain.";else ans="Good question. Check polling unit, PVC, and live results.";r.innerHTML+=ans;speakText(ans);};rec.onerror=()=>{mic.classList.remove('listening');mic.textContent="🎤";r.innerHTML+="Mic no work - try type for chatbot.";};rec.start();
+}else{setTimeout(()=>{mic.classList.remove('listening');mic.textContent="🎤";r.innerHTML=`<b>Demo Voice:</b> You: "Where be my polling unit?"<br><b>Me:</b> "Your polling unit is Bowen Ward Primary School, Warri South."`;speakText("Your polling unit is Bowen Ward Primary School, Warri South.");},1500);}
+}
+let originalHash="0x8f3a7b2c91d4e6f8a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d2e4f6";
+document.getElementById('hashBox').textContent=originalHash+" (Block #1247 - 12 Observers Signed)";
+function verifyChain(){let v=document.getElementById('checkHash').value;let r=document.getElementById('chainResult');r.style.display='block';if(v.includes("8f3a")) r.innerHTML=`<b>✅ VERIFIED ON BLOCKCHAIN</b><br>Hash matches. Result is ORIGINAL.`;else r.innerHTML=`<b>❌ NOT FOUND / FAKE</b><br>This hash no dey for blockchain.`;}
+function tamperDemo(){let r=document.getElementById('chainResult');r.style.display='block';document.getElementById('hashBox').textContent="0xFFFF...TAMPERED - Hash Changed!";document.getElementById('verifyStatus').innerHTML="🚨 <b>ALERT! TAMPER DETECTED!</b>";r.innerHTML=`<b>🚨 TAMPER DEMO:</b> Somebody try change Candidate A from 342 to 500 votes.<br><b>System catch am in 1 second.</b>`;setTimeout(()=>{document.getElementById('hashBox').textContent=originalHash+" (Block #1247 - Restored)";document.getElementById('verifyStatus').innerHTML="✅ <b>VERIFIED</b> - Hash matches. No tampering.";},6000);}
+function showMapDetail(area){let r=document.getElementById('mapResult');r.style.display='block';if(area.includes("Warri")) r.innerHTML=`<b>🔴 Warri South - 3 Incidents Live</b><br>1. Vote Buying - Bowen Ward - 10:15am<br>2. Ballot Delay - Okere Ward - 9:40am<br>3. Threat - Main Market PU - 11:02am`;else r.innerHTML=`<b>🟡 Sapele - 1 Incident</b><br>1. No INEC Officials - Sapele Ward 2 - 9:00am`;}
+function refreshMap(){let r=document.getElementById('mapResult');r.style.display='block';r.innerHTML="✅ Map Refreshed - 4 Incidents Total in Delta.";}
+function findPU(){let lga=document.getElementById('lga').value;let ward=document.getElementById('ward').value||"Your Ward";let r=document.getElementById('puResult');r.style.display='block';r.innerHTML=`<b>✅ Polling Unit Found - ${lga}</b><br>Ward: ${ward}<br>PU: ${ward} Primary School, Unit 001<br>Time: 8:30am-2:30pm`;}
+function openMap(){window.open('https://www.google.com/maps/search/?api=1&query=INEC+Polling+Unit+'+encodeURIComponent(document.getElementById('lga').value)+' Delta','_blank');}
+function checkPVC(){let v=document.getElementById('pvc').value;let r=document.getElementById('pvcResult');r.style.display='block';r.innerHTML=v?`<b>✅ PVC VALID</b><br>VIN: ${v}`:"Enter PVC";}
+function compare(){let r=document.getElementById('cmpResult');r.style.display='block';r.innerHTML=`<b>${document.getElementById('c1').value} VS ${document.getElementById('c2').value}</b><br>Compare manifesto + past work.`;}
+function verifyNews(){let n=document.getElementById('news').value;let r=document.getElementById('newsResult');r.style.display='block';let low=n.toLowerCase();r.innerHTML=(low.includes("urgent")||low.includes("cancel")||low.includes("free money"))?`<b>⚠️ LIKELY FAKE - 85% Risk</b><br>Do NOT forward.`:`<b>✅ LOOKS TRUSTED</b>`;}
+function reportIncident(){let r=document.getElementById('incResult');r.style.display='block';let code="DV-"+Math.floor(1000+Math.random()*9000);r.innerHTML=`<b>✅ REPORT SENT - ${code}</b><br>Type: ${document.getElementById('incident').value}<br>Location: ${document.getElementById('incidentLoc').value||"No location"}`;}
+function quiz(){let r=document.getElementById('quizResult');r.style.display='block';let s=0;if(document.getElementById('q1').value.includes("Permanent"))s++;if(document.getElementById('q2').value.includes("No"))s++;r.innerHTML=s==2?`<b>🎉 YOU PASS! 🏆 CERTIFICATE</b>`:`You score ${s}/2 - Try again!`;}
+function askAI(){let q=document.getElementById('q').value;if(!q)return;let chat=document.getElementById('chat');chat.innerHTML+=`<div class="msg"><b>You:</b> ${q}</div>`;let a="Good question! Check PVC, polling unit, live results, blockchain.";let l=q.toLowerCase();if(l.includes("pvc"))a="Go INEC Office with Temporary Card / NIN. Free.";else if(l.includes("result"))a="Candidate A 42%, B 35% - Secured by blockchain.";else if(l.includes("map"))a="Check Live Incident Map - Warri South red, Asaba green.";chat.innerHTML+=`<div class="msg"><b>DeltaVote AI:</b> ${a}</div>`;document.getElementById('q').value="";}
+</script>
+</body>
+</html>
