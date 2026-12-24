@@ -2,7 +2,7 @@
 
 **Your Voice, Your Power, Your Delta**
 
-DeltaVote AI is an inclusive AI election assistant for Delta State voters, built by **CivicTech Delta Youth** for the **Ai4Election Hackathon** (Rise Networks).
+DeltaVote AI is an inclusive AI election assistant for Nigeria voters, built by **CivicTech Delta Youth** for the **Ai4Election Hackathon** (Rise Networks).
 
 It helps every voter — Normal, Elderly, Blind, Deaf, Physical Disability, and Under-18 Future Leaders — register with INEC, check their PVC, find their polling unit, check fake news, and chat with their ward.
 
